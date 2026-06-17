@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeta Bar — El Viñedo, Valencia · Bar & Rumba</title>
+<meta name="description" content="Zeta Bar — Bar & Rumba en El Viñedo, Valencia. Karaoke, comedia, Match Day, after office y rumba. Miércoles a sábado de 6pm a 5am.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=Audiowide&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0807;
+  --bg-2:#141110;
+  --bg-3:#1C1815;
+  --gold:#D4AF37;
+  --gold-bright:#FFD700;
+  --gold-soft:#8C7423;
+  --gold-deep:#5C4A14;
+  --neon-pink:#FF2D87;
+  --neon-cyan:#00E1FF;
+  --white:#F8F4EC;
+  --text:#E8DFD0;
+  --text-mute:#9C8E7A;
+  --line:rgba(212,175,55,.18);
+  --shadow-gold:0 0 40px rgba(212,175,55,.18);
+  --radius:14px;
+  --radius-sm:8px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:#0A0807}
+body{
+  font-family:'Inter',sans-serif;
+  background:transparent;
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+  position:relative;
+  z-index:0;
+}
+body>*{position:relative;z-index:1}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    linear-gradient(180deg,rgba(10,8,7,.85) 0%,rgba(10,8,7,.92) 50%,rgba(10,8,7,.98) 100%),
+    url('assets/instagram/post-3.jpg') center/cover no-repeat fixed,
+    #0A0807;
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(ellipse at 80% 0%,rgba(212,175,55,.10) 0%,transparent 50%),
+    radial-gradient(ellipse at 0% 50%,rgba(255,45,135,.06) 0%,transparent 45%),
+    radial-gradient(ellipse at 100% 100%,rgba(0,225,255,.06) 0%,transparent 50%);
+}
+@media (max-width:920px){
+  body::before{
+    background:
+      linear-gradient(180deg,rgba(10,8,7,.85) 0%,rgba(10,8,7,.92) 50%,rgba(10,8,7,.98) 100%),
+      url('assets/instagram/post-3.jpg') center/cover no-repeat,
+      #0A0807;
+    background-attachment:scroll;
+  }
+}
+
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg-2)}
+::-webkit-scrollbar-thumb{background:var(--gold-deep);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:18px 36px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all .35s ease;
+}
+.nav.scrolled{
+  background:rgba(10,8,7,.75);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+  padding:14px 36px;
+}
+.nav-brand{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:30px;letter-spacing:.15em;
+  background:linear-gradient(135deg,var(--gold-bright) 0%,var(--gold) 60%,var(--gold-soft) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  display:flex;align-items:center;gap:12px;
+}
+.nav-brand-mark{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,#000 0%,#1A1410 100%);
+  display:grid;place-items:center;color:var(--gold-bright);
+  font-family:'Audiowide',sans-serif;font-size:18px;
+  border:1.5px solid var(--gold);
+  box-shadow:0 0 18px rgba(212,175,55,.4),inset 0 0 12px rgba(212,175,55,.15);
+}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-links a{
+  font-size:13px;font-weight:500;color:var(--text);
+  text-transform:uppercase;letter-spacing:.12em;
+  transition:color .25s;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;right:0;bottom:-6px;
+  height:1px;background:var(--gold);
+  transform:scaleX(0);transition:transform .25s;
+}
+.nav-links a:hover{color:var(--gold-bright)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{
+  background:linear-gradient(135deg,var(--gold-bright) 0%,var(--gold) 100%);
+  color:#000;
+  padding:11px 24px;border-radius:999px;
+  font-size:12px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;
+  transition:transform .25s,box-shadow .25s;
+}
+.nav-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(212,175,55,.4);
+}
+.nav-cta::after{display:none}
+.nav-toggle{display:none;font-size:26px;color:var(--gold)}
+
+@media (max-width:920px){
+  .nav-links{display:none}
+  .nav-toggle{display:block}
+  .nav{padding:14px 22px}
+  .nav.scrolled{padding:12px 22px}
+}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh;
+  padding:130px 24px 80px;
+  position:relative;
+  overflow:hidden;
+  z-index:1;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background-image:
+    linear-gradient(90deg,transparent 24%,rgba(212,175,55,.04) 25%,rgba(212,175,55,.04) 26%,transparent 27%,transparent 74%,rgba(212,175,55,.04) 75%,rgba(212,175,55,.04) 76%,transparent 77%);
+  background-size:80px 80px;
+  opacity:.4;
+}
+.hero-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center;
+  position:relative;z-index:1;
+}
+.hero-text{opacity:0;transform:translateY(30px);transition:all 1s cubic-bezier(.2,.8,.2,1)}
+.hero-text.in{opacity:1;transform:none}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Audiowide',sans-serif;font-size:13px;
+  color:var(--gold-bright);letter-spacing:.18em;
+  margin-bottom:24px;text-transform:uppercase;
+  padding:8px 18px;border:1px solid var(--gold-soft);
+  border-radius:999px;
+  background:rgba(212,175,55,.04);
+}
+.hero-tag-dot{width:7px;height:7px;border-radius:50%;background:var(--neon-pink);box-shadow:0 0 12px var(--neon-pink);animation:pulse-dot 2s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.85)}}
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(64px,9vw,128px);
+  font-weight:400;letter-spacing:-.005em;
+  line-height:.88;color:var(--white);
+  margin-bottom:24px;
+}
+.hero-title em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--gold-bright) 0%,var(--gold) 50%,var(--gold-soft) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  display:inline-block;
+}
+.hero-sub{
+  font-size:17px;color:var(--text);max-width:520px;
+  margin-bottom:34px;line-height:1.7;
+}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:24px;margin-bottom:40px;
+  font-size:13px;color:var(--text-mute);
+  text-transform:uppercase;letter-spacing:.1em;
+}
+.hero-meta-item{display:flex;align-items:center;gap:8px}
+.hero-meta-item strong{color:var(--gold-bright);font-weight:600}
+.hero-meta-dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold-bright) 0%,var(--gold) 100%);
+  color:#000;
+  padding:18px 34px;border-radius:999px;
+  font-weight:700;font-size:13px;letter-spacing:.14em;
+  text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:10px;
+  transition:transform .25s,box-shadow .25s;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(212,175,55,.45)}
+.btn-secondary{
+  background:transparent;color:var(--gold-bright);
+  padding:18px 32px;border-radius:999px;
+  font-weight:600;font-size:13px;letter-spacing:.14em;
+  text-transform:uppercase;
+  border:1.5px solid var(--gold);
+  transition:all .25s;
+}
+.btn-secondary:hover{background:var(--gold);color:#000}
+
+/* IG Card */
+.ig-card-wrap{
+  opacity:0;transform:translateY(30px);transition:all 1s cubic-bezier(.2,.8,.2,1) .15s;
+}
+.ig-card-wrap.in{opacity:1;transform:none}
+.ig-card{
+  background:linear-gradient(180deg,var(--bg-2) 0%,var(--bg) 100%);
+  border-radius:24px;
+  padding:32px 28px 24px;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-gold),inset 0 1px 0 rgba(212,175,55,.1);
+  position:relative;overflow:hidden;
+}
+.ig-card::before{
+  content:'';position:absolute;top:-1px;left:24px;right:24px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--gold-bright),var(--gold),transparent);
+  border-radius:2px;
+}
+.ig-card::after{
+  content:'';position:absolute;
+  top:-50%;right:-50%;width:150%;height:200%;
+  background:radial-gradient(ellipse,rgba(212,175,55,.08) 0%,transparent 50%);
+  pointer-events:none;
+}
+.ig-card-top{
+  display:flex;align-items:flex-start;gap:22px;margin-bottom:22px;
+  position:relative;z-index:1;
+}
+.ig-avatar{
+  position:relative;flex-shrink:0;
+  width:96px;height:96px;border-radius:50%;
+  padding:3px;
+  background:conic-gradient(from 0deg,#feda77,#f58529,#dd2a7b,#8134af,#515bd4,#feda77);
+  animation:spin 8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ig-avatar-inner{
+  width:100%;height:100%;border-radius:50%;
+  background:var(--bg);
+  padding:3px;overflow:hidden;
+  animation:spin 8s linear infinite reverse;
+}
+.ig-avatar-img{
+  width:100%;height:100%;border-radius:50%;
+  background:#000;
+  display:grid;place-items:center;overflow:hidden;
+}
+.ig-avatar-img svg{width:100%;height:100%}
+.ig-stats{display:flex;gap:22px;flex:1;padding-top:18px;position:relative;z-index:1}
+.ig-stat{text-align:center}
+.ig-stat-num{
+  display:block;font-family:'Inter',sans-serif;
+  font-weight:700;font-size:22px;color:var(--gold-bright);line-height:1;
+}
+.ig-stat-label{
+  font-size:11px;color:var(--text-mute);
+  text-transform:lowercase;margin-top:4px;letter-spacing:.06em;
+}
+.ig-name-row{
+  display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;
+  position:relative;z-index:1;
+}
+.ig-name{
+  font-family:'Inter',sans-serif;font-weight:700;
+  font-size:18px;color:var(--white);
+}
+.ig-verified{
+  width:18px;height:18px;border-radius:50%;
+  background:linear-gradient(135deg,#3897f0 0%,#1d7dd9 100%);
+  display:grid;place-items:center;
+  box-shadow:0 2px 8px rgba(56,151,240,.5);
+}
+.ig-verified svg{width:11px;height:11px;color:white}
+.ig-handle{
+  display:inline-block;font-size:14px;color:var(--gold-bright);
+  font-weight:500;margin-bottom:10px;
+  position:relative;z-index:1;
+}
+.ig-handle:hover{text-decoration:underline}
+.ig-bio{
+  font-size:14px;line-height:1.65;color:var(--text);
+  margin-bottom:18px;
+  position:relative;z-index:1;
+}
+.ig-bio-line{display:flex;align-items:flex-start;gap:8px;margin-bottom:4px}
+.ig-bio-icon{flex-shrink:0;color:var(--gold);width:14px;height:14px;margin-top:3px}
+.ig-bio-link{color:var(--gold-bright);font-size:13px;display:inline-flex;align-items:center;gap:6px;margin-top:10px}
+.ig-bio-link:hover{text-decoration:underline}
+.ig-actions{display:flex;gap:8px;margin-bottom:22px;position:relative;z-index:1}
+.ig-btn{
+  flex:1;padding:9px 14px;border-radius:8px;
+  background:var(--bg-3);color:var(--white);
+  font-size:13px;font-weight:600;text-align:center;
+  transition:all .2s;border:1px solid var(--line);
+}
+.ig-btn:hover{background:var(--bg-2);border-color:var(--gold-soft)}
+.ig-btn-primary{
+  background:linear-gradient(135deg,var(--gold-bright) 0%,var(--gold) 100%);
+  color:#000;border-color:transparent;
+}
+.ig-btn-primary:hover{background:var(--gold-bright);color:#000;border-color:transparent}
+.ig-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+  border-top:1px solid var(--line);padding-top:18px;
+  position:relative;z-index:1;
+}
+.ig-grid-item{
+  aspect-ratio:1/1;border-radius:6px;overflow:hidden;
+  position:relative;background:var(--bg-2);
+  cursor:pointer;transition:transform .35s;
+}
+.ig-grid-item:hover{transform:scale(1.04)}
+.ig-grid-item img{width:100%;height:100%;object-fit:cover}
+.ig-grid-placeholder{
+  width:100%;height:100%;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--bg-3) 0%,var(--bg) 100%);
+}
+.ig-grid-placeholder svg{width:42%;height:42%;color:var(--gold-soft);opacity:.6}
+
+@media (max-width:920px){
+  .hero-inner{grid-template-columns:1fr;gap:60px}
+  .ig-card{padding:24px 20px 20px}
+  .ig-card-top{gap:16px}
+  .ig-avatar{width:80px;height:80px}
+  .ig-stats{gap:14px;padding-top:8px}
+  .ig-stat-num{font-size:18px}
+}
+
+/* ============ SECTIONS BASE ============ */
+section{padding:120px 24px;position:relative;z-index:1}
+.container{max-width:1200px;margin:0 auto}
+.section-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Audiowide',sans-serif;font-size:13px;
+  color:var(--gold-bright);letter-spacing:.18em;
+  margin-bottom:18px;text-transform:uppercase;
+  padding:6px 16px;border:1px solid var(--gold-soft);
+  border-radius:999px;
+  background:rgba(212,175,55,.04);
+}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(44px,5.5vw,72px);font-weight:400;
+  color:var(--white);letter-spacing:.005em;line-height:1;
+  margin-bottom:20px;
+}
+.section-title em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--gold-bright) 0%,var(--gold) 60%,var(--gold-soft) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.section-sub{
+  font-size:17px;color:var(--text);max-width:640px;
+  line-height:1.7;
+}
+.section-head{margin-bottom:70px;max-width:760px}
+.section-head.center{text-align:center;margin-left:auto;margin-right:auto}
+.section-head.center .section-tag{margin-left:auto;margin-right:auto;display:inline-flex}
+
+.reveal{opacity:0;transform:translateY(40px);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Stagger */
+.stagger>*{
+  opacity:0;transform:translateY(30px);
+  transition:all .7s cubic-bezier(.2,.8,.2,1);
+}
+.stagger.in>*{opacity:1;transform:none}
+.stagger.in>*:nth-child(1){transition-delay:.05s}
+.stagger.in>*:nth-child(2){transition-delay:.12s}
+.stagger.in>*:nth-child(3){transition-delay:.19s}
+.stagger.in>*:nth-child(4){transition-delay:.26s}
+.stagger.in>*:nth-child(5){transition-delay:.33s}
+.stagger.in>*:nth-child(6){transition-delay:.40s}
+.stagger.in>*:nth-child(7){transition-delay:.47s}
+.stagger.in>*:nth-child(8){transition-delay:.54s}
+
+/* ============ EVENTS / AGENDA ============ */
+.events{
+  background:var(--bg-2);
+  position:relative;
+}
+.events::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at top,rgba(212,175,55,.05) 0%,transparent 50%);
+  pointer-events:none;
+}
+.events-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.event{
+  background:linear-gradient(180deg,var(--bg-3) 0%,var(--bg-2) 100%);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:34px 28px;
+  position:relative;overflow:hidden;
+  transition:transform .35s,border-color .35s,box-shadow .35s;
+}
+.event::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold-bright),var(--gold));
+  transform:scaleX(0);transform-origin:left;transition:transform .4s;
+}
+.event:hover{
+  transform:translateY(-8px);
+  border-color:var(--gold-soft);
+  box-shadow:0 28px 60px rgba(0,0,0,.5),0 0 30px rgba(212,175,55,.08);
+}
+.event:hover::before{transform:scaleX(1)}
+.event-day{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:13px;letter-spacing:.2em;color:var(--gold-bright);
+  margin-bottom:10px;
+}
+.event-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:34px;line-height:1;color:var(--white);
+  letter-spacing:.02em;margin-bottom:14px;
+}
+.event-desc{
+  font-size:14px;color:var(--text);line-height:1.6;
+  margin-bottom:18px;min-height:60px;
+}
+.event-time{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;color:var(--gold);font-weight:600;
+  text-transform:uppercase;letter-spacing:.1em;
+  padding:8px 14px;border:1px solid var(--gold-soft);
+  border-radius:999px;background:rgba(212,175,55,.05);
+}
+.event.featured{
+  background:linear-gradient(135deg,#1a1208 0%,var(--bg-2) 100%);
+  border-color:var(--gold-soft);
+}
+.event.featured::before{transform:scaleX(1)}
+.event-badge{
+  position:absolute;top:18px;right:18px;
+  font-family:'Audiowide',sans-serif;font-size:10px;
+  color:#000;letter-spacing:.1em;
+  padding:5px 10px;border-radius:4px;
+  background:linear-gradient(135deg,var(--neon-pink) 0%,#ff5fa3 100%);
+  box-shadow:0 0 18px rgba(255,45,135,.5);
+  text-transform:uppercase;
+}
+@media (max-width:920px){
+  .events-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:580px){
+  .events-grid{grid-template-columns:1fr}
+}
+
+/* ============ FLYERS / PRÓXIMOS EVENTOS ============ */
+.flyers{
+  background:linear-gradient(180deg,var(--bg-2) 0%,var(--bg) 100%);
+  padding-top:80px;
+}
+.flyers-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+}
+.flyer{
+  aspect-ratio:9/16;
+  border-radius:var(--radius);
+  overflow:hidden;position:relative;
+  border:1px solid var(--line);
+  background:var(--bg-3);
+  transition:transform .4s,border-color .4s,box-shadow .4s;
+  cursor:pointer;
+}
+.flyer:hover{
+  transform:translateY(-10px) scale(1.01);
+  border-color:var(--gold);
+  box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 40px rgba(212,175,55,.18);
+}
+.flyer img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.flyer:hover img{transform:scale(1.04)}
+.flyer-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,8,7,.95) 0%,rgba(10,8,7,.4) 35%,transparent 60%);
+  opacity:0;transition:opacity .35s;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:24px 22px;
+}
+.flyer:hover .flyer-overlay{opacity:1}
+.flyer-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;color:var(--gold-bright);
+  letter-spacing:.04em;line-height:1;
+  margin-bottom:6px;
+}
+.flyer-meta{
+  font-size:12px;color:var(--text);
+  text-transform:uppercase;letter-spacing:.1em;
+}
+.flyer-placeholder{
+  width:100%;height:100%;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--bg-3) 0%,var(--bg-2) 100%);
+  position:relative;
+}
+.flyer-placeholder::before{
+  content:attr(data-label);
+  font-family:'Bebas Neue',sans-serif;
+  color:var(--gold-soft);font-size:22px;
+  letter-spacing:.1em;text-align:center;padding:0 20px;
+  opacity:.6;
+}
+@media (max-width:920px){
+  .flyers-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:580px){
+  .flyers-grid{grid-template-columns:1fr;max-width:380px;margin:0 auto}
+}
+
+/* ============ MENU / PRICES ============ */
+.menu{
+  background:var(--bg);
+  position:relative;
+}
+.menu-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:30px;
+}
+.menu-col{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:40px 36px;
+  position:relative;
+}
+.menu-col-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:32px;letter-spacing:.05em;
+  color:var(--gold-bright);margin-bottom:8px;
+}
+.menu-col-sub{
+  font-size:13px;color:var(--text-mute);
+  text-transform:uppercase;letter-spacing:.12em;
+  margin-bottom:30px;
+}
+.menu-item{
+  display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  padding:18px 0;
+  border-bottom:1px dashed var(--line);
+}
+.menu-item:last-child{border-bottom:none}
+.menu-item-name{
+  font-size:16px;font-weight:600;color:var(--white);
+}
+.menu-item-name small{
+  display:block;font-size:12px;font-weight:400;color:var(--text-mute);
+  margin-top:3px;text-transform:uppercase;letter-spacing:.06em;
+}
+.menu-item-price{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:24px;color:var(--gold-bright);
+  letter-spacing:.05em;flex-shrink:0;
+}
+.menu-item-price small{font-size:13px;color:var(--text-mute)}
+.menu-note{
+  margin-top:30px;padding:16px 18px;
+  background:rgba(255,45,135,.05);
+  border:1px solid rgba(255,45,135,.2);
+  border-radius:8px;
+  font-size:13px;color:var(--text);
+  display:flex;gap:10px;align-items:flex-start;
+}
+.menu-note-icon{
+  color:var(--neon-pink);flex-shrink:0;
+}
+@media (max-width:920px){
+  .menu-grid{grid-template-columns:1fr}
+}
+
+/* ============ GALLERY ============ */
+.gallery{
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);
+}
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+}
+.gallery-item{
+  aspect-ratio:1/1;border-radius:var(--radius-sm);
+  overflow:hidden;position:relative;cursor:pointer;
+  background:var(--bg-3);
+  border:1px solid var(--line);
+  transition:transform .4s,border-color .4s,box-shadow .4s;
+}
+.gallery-item:nth-child(5){grid-column:span 2;grid-row:span 2;aspect-ratio:1/1}
+.gallery-item:hover{
+  transform:scale(1.02);
+  border-color:var(--gold);
+  box-shadow:0 0 30px rgba(212,175,55,.25);
+}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gallery-item:hover img{transform:scale(1.08)}
+.gallery-placeholder{
+  width:100%;height:100%;
+  display:grid;place-items:center;position:relative;
+  background:linear-gradient(135deg,var(--bg-3) 0%,var(--bg-2) 100%);
+}
+.gallery-placeholder svg{width:36%;height:36%;color:var(--gold-soft);opacity:.4}
+.gallery-placeholder::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at center,rgba(212,175,55,.06) 0%,transparent 70%);
+}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,8,7,.85) 0%,transparent 60%);
+  opacity:0;transition:opacity .35s;
+  display:flex;align-items:flex-end;padding:18px;
+}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay-text{
+  font-family:'Audiowide',sans-serif;font-size:12px;
+  color:var(--gold-bright);letter-spacing:.1em;
+  text-transform:uppercase;
+}
+@media (max-width:920px){
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-item:nth-child(5){grid-column:span 2;grid-row:auto}
+}
+
+/* ============ METRICS ============ */
+.metrics{background:var(--bg-2);padding:90px 24px}
+.metrics-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;
+}
+.metric{
+  padding:30px 20px;
+  border-right:1px solid var(--line);
+}
+.metric:last-child{border-right:none}
+.metric-num{
+  font-family:'Bebas Neue',sans-serif;font-weight:400;
+  font-size:clamp(48px,6vw,72px);
+  background:linear-gradient(135deg,var(--gold-bright) 0%,var(--gold) 60%,var(--gold-soft) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  line-height:1;display:block;letter-spacing:.02em;
+}
+.metric-label{
+  margin-top:12px;font-size:12px;color:var(--text-mute);
+  font-weight:500;text-transform:uppercase;letter-spacing:.14em;
+}
+@media (max-width:920px){
+  .metrics-grid{grid-template-columns:repeat(2,1fr);gap:0}
+  .metric{border-right:none;border-bottom:1px solid var(--line)}
+  .metric:nth-child(even){border-right:none}
+}
+
+/* ============ LOCATION ============ */
+.location{
+  background:var(--bg);position:relative;overflow:hidden;
+}
+.location::before{
+  content:'';position:absolute;
+  top:-200px;left:-200px;width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,175,55,.1) 0%,transparent 70%);
+}
+.location::after{
+  content:'';position:absolute;
+  bottom:-200px;right:-200px;width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,45,135,.08) 0%,transparent 70%);
+}
+.location-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+  position:relative;z-index:1;
+}
+.location-info h3{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:24px;color:var(--gold-bright);
+  margin:30px 0 14px;letter-spacing:.05em;
+}
+.location-info p{
+  font-size:16px;color:var(--text);line-height:1.75;
+  margin-bottom:14px;
+}
+.location-row{
+  display:flex;align-items:center;gap:18px;
+  padding:18px 0;border-bottom:1px solid var(--line);
+}
+.location-row:last-child{border-bottom:none}
+.location-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:linear-gradient(135deg,#1a1208 0%,var(--bg-3) 100%);
+  border:1px solid var(--gold-soft);
+  display:grid;place-items:center;flex-shrink:0;
+  color:var(--gold-bright);
+}
+.location-icon svg{width:22px;height:22px}
+.location-row-label{
+  font-size:11px;color:var(--text-mute);
+  text-transform:uppercase;letter-spacing:.14em;font-weight:600;
+}
+.location-row-value{
+  font-size:16px;color:var(--white);font-weight:500;margin-top:4px;
+  display:block;
+}
+.location-row-value a{color:var(--gold-bright)}
+.location-row-value a:hover{text-decoration:underline}
+
+.location-card{
+  background:linear-gradient(180deg,var(--bg-2) 0%,var(--bg-3) 100%);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:40px;
+  position:relative;overflow:hidden;
+}
+.location-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold-bright),var(--gold));
+}
+.maps-btn{
+  display:inline-flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,var(--gold-bright) 0%,var(--gold) 100%);
+  color:#000;padding:18px 32px;border-radius:999px;
+  font-weight:700;font-size:13px;letter-spacing:.14em;
+  text-transform:uppercase;
+  margin-top:22px;
+  transition:transform .25s,box-shadow .25s;
+}
+.maps-btn:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(212,175,55,.4)}
+.maps-btn svg{width:18px;height:18px}
+
+@media (max-width:920px){
+  .location-grid{grid-template-columns:1fr;gap:50px}
+  .location-card{padding:30px 24px}
+}
+
+/* ============ FOOTER ============ */
+footer{
+  background:#000;color:var(--text-mute);
+  padding:60px 24px 30px;text-align:center;
+  border-top:1px solid var(--line);position:relative;z-index:1;
+}
+.footer-brand{
+  font-family:'Bebas Neue',sans-serif;font-size:38px;
+  background:linear-gradient(135deg,var(--gold-bright) 0%,var(--gold) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:.1em;margin-bottom:10px;
+}
+.footer-tag{
+  font-family:'Audiowide',sans-serif;font-size:13px;
+  color:var(--gold);letter-spacing:.14em;
+  margin-bottom:30px;text-transform:uppercase;
+}
+.footer-socials{
+  display:flex;justify-content:center;gap:14px;margin-bottom:34px;
+}
+.footer-social{
+  width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--bg-3);
+  color:var(--gold-bright);transition:all .25s;
+  border:1px solid var(--line);
+}
+.footer-social:hover{
+  background:var(--gold);color:#000;
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(212,175,55,.4);
+}
+.footer-social svg{width:18px;height:18px}
+.footer-legal{font-size:12px;color:var(--text-mute);max-width:600px;margin:0 auto 14px;line-height:1.7}
+.footer-copy{font-size:11px;color:rgba(232,223,208,.3);letter-spacing:.1em;text-transform:uppercase}
+
+/* IG floating button */
+.ig-float{
+  position:fixed;right:24px;bottom:24px;z-index:99;
+  width:60px;height:60px;border-radius:50%;
+  background:conic-gradient(from 0deg,#feda77,#f58529,#dd2a7b,#8134af,#515bd4,#feda77);
+  display:grid;place-items:center;
+  box-shadow:0 10px 30px rgba(221,42,123,.45);
+  transition:transform .25s;
+  padding:3px;
+}
+.ig-float-inner{
+  width:100%;height:100%;border-radius:50%;
+  background:#000;display:grid;place-items:center;
+  color:var(--white);
+}
+.ig-float:hover{transform:scale(1.1)}
+.ig-float svg{width:26px;height:26px}
+.ig-float::before{
+  content:'';position:absolute;inset:-5px;border-radius:50%;
+  border:2px solid rgba(221,42,123,.4);
+  animation:pulse-ring 2s infinite;
+}
+@keyframes pulse-ring{
+  0%{transform:scale(1);opacity:1}
+  100%{transform:scale(1.3);opacity:0}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-brand">
+    <span class="nav-brand-mark">Z</span>
+    ZETA BAR
+  </a>
+  <div class="nav-links">
+    <a href="#agenda">Agenda</a>
+    <a href="#eventos">Eventos</a>
+    <a href="#menu">Menú</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a href="https://ig.me/m/zetabar.ve" target="_blank" rel="noopener" class="nav-cta">Reservar</a>
+  </div>
+  <button class="nav-toggle" aria-label="Menú">☰</button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-inner">
+
+    <div class="hero-text">
+      <span class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        Abierto miércoles a sábado · 6pm — 5am
+      </span>
+      <h1 class="hero-title">
+        Bar & <em>Rumba</em><br>
+        en El Viñedo,<br>
+        Valencia.
+      </h1>
+      <p class="hero-sub">
+        Karaoke, comedia, after office y Match Day en pantalla grande. Servicio de mesa, barra completa y la mejor rumba de la ciudad — todas las semanas.
+      </p>
+      <div class="hero-meta">
+        <span class="hero-meta-item"><span class="hero-meta-dot"></span><strong>36,6 mil</strong>&nbsp;seguidores</span>
+        <span class="hero-meta-item"><span class="hero-meta-dot"></span><strong>295</strong>&nbsp;publicaciones</span>
+        <span class="hero-meta-item"><span class="hero-meta-dot"></span>Frente a Noziva Disco</span>
+      </div>
+      <div class="hero-actions">
+        <a href="https://maps.app.goo.gl/uLoDx1Pa21Gkzdw17" target="_blank" rel="noopener" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2a8 8 0 00-8 8c0 5.5 7 12 7.3 12.3.2.2.5.2.7 0C12.6 22 20 15.5 20 10a8 8 0 00-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>
+          Cómo llegar
+        </a>
+        <a href="#agenda" class="btn-secondary">Ver agenda</a>
+      </div>
+    </div>
+
+    <div class="ig-card-wrap">
+      <div class="ig-card">
+        <div class="ig-card-top">
+          <div class="ig-avatar">
+            <div class="ig-avatar-inner">
+              <div class="ig-avatar-img">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Zeta Bar logo">
+                  <defs>
+                    <radialGradient id="zbg" cx="50%" cy="50%" r="55%">
+                      <stop offset="0%" stop-color="#1A1410"/>
+                      <stop offset="100%" stop-color="#000"/>
+                    </radialGradient>
+                    <linearGradient id="zgold" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FFD700"/>
+                      <stop offset="60%" stop-color="#D4AF37"/>
+                      <stop offset="100%" stop-color="#8C7423"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="100" cy="100" r="100" fill="url(#zbg)"/>
+                  <circle cx="100" cy="100" r="92" fill="none" stroke="url(#zgold)" stroke-width="2" opacity=".5"/>
+                  <text x="100" y="118" font-family="Audiowide,sans-serif" font-weight="400" font-size="74" fill="url(#zgold)" text-anchor="middle">Z</text>
+                  <text x="100" y="148" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="url(#zgold)" text-anchor="middle" letter-spacing="3">BAR</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="ig-stats">
+            <div class="ig-stat">
+              <span class="ig-stat-num">295</span>
+              <span class="ig-stat-label">publicaciones</span>
+            </div>
+            <div class="ig-stat">
+              <span class="ig-stat-num">36,6 mil</span>
+              <span class="ig-stat-label">seguidores</span>
+            </div>
+            <div class="ig-stat">
+              <span class="ig-stat-num">5</span>
+              <span class="ig-stat-label">seguidos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ig-name-row">
+          <span class="ig-name">Zeta Bar</span>
+          <span class="ig-verified" title="Cuenta verificada">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+        </div>
+        <a href="https://www.instagram.com/zetabar.ve/" target="_blank" rel="noopener" class="ig-handle">@zetabar.ve</a>
+        <div class="ig-bio">
+          <div class="ig-bio-line">
+            <svg class="ig-bio-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 00-8 8c0 5.5 7 12 7.3 12.3.2.2.5.2.7 0C12.6 22 20 15.5 20 10a8 8 0 00-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>
+            El Viñedo · Frente a Noziva Disco &amp; Bar
+          </div>
+          <div class="ig-bio-line">
+            <svg class="ig-bio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Miércoles a sábado · 6:00pm a 5:00am
+          </div>
+          <div class="ig-bio-line">
+            <svg class="ig-bio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path d="M12 7v5l3 2"/></svg>
+            Bar &amp; Rumba · Servicio de mesa
+          </div>
+          <a href="https://maps.app.goo.gl/uLoDx1Pa21Gkzdw17" target="_blank" rel="noopener" class="ig-bio-link">
+            maps.app.goo.gl/uLoDx1Pa21Gkzdw17
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+        </div>
+
+        <div class="ig-actions">
+          <a href="https://ig.me/m/zetabar.ve" target="_blank" rel="noopener" class="ig-btn ig-btn-primary">Reservar</a>
+          <a href="#menu" class="ig-btn">Menú</a>
+          <a href="https://www.instagram.com/zetabar.ve/" target="_blank" rel="noopener" class="ig-btn">Seguir</a>
+        </div>
+
+        <div class="ig-grid">
+          <a class="ig-grid-item" href="https://www.instagram.com/zetabar.ve/" target="_blank" rel="noopener"><img src="assets/instagram/post-1.jpg" alt="" onerror="this.parentElement.innerHTML=ph()"></a>
+          <a class="ig-grid-item" href="https://www.instagram.com/zetabar.ve/" target="_blank" rel="noopener"><img src="assets/instagram/post-2.jpg" alt="" onerror="this.parentElement.innerHTML=ph()"></a>
+          <a class="ig-grid-item" href="https://www.instagram.com/zetabar.ve/" target="_blank" rel="noopener"><img src="assets/instagram/post-3.jpg" alt="" onerror="this.parentElement.innerHTML=ph()"></a>
+          <a class="ig-grid-item" href="https://www.instagram.com/zetabar.ve/" target="_blank" rel="noopener"><img src="assets/instagram/post-4.jpg" alt="" onerror="this.parentElement.innerHTML=ph()"></a>
+          <a class="ig-grid-item" href="https://www.instagram.com/zetabar.ve/" target="_blank" rel="noopener"><img src="assets/instagram/post-5.jpg" alt="" onerror="this.parentElement.innerHTML=ph()"></a>
+          <a class="ig-grid-item" href="https://www.instagram.com/zetabar.ve/" target="_blank" rel="noopener"><img src="assets/instagram/post-6.jpg" alt="" onerror="this.parentElement.innerHTML=ph()"></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- ============ EVENTS / AGENDA ============ -->
+<section id="agenda" class="events">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-tag">Agenda semanal</span>
+      <h2 class="section-title">La <em>mejor rumba</em> de la ciudad,<br>todas las semanas.</h2>
+      <p class="section-sub">Cuatro noches con identidad propia. Karaoke, comedia, after office y rumba para que cada noche en Zeta sea distinta. Y cuando hay Mundial, transmisión en pantalla grande.</p>
+    </div>
+
+    <div class="events-grid stagger">
+      <div class="event featured">
+        <span class="event-badge">Estelar</span>
+        <div class="event-day">Miércoles</div>
+        <h3 class="event-name">Comedia<br>+ Karaoke</h3>
+        <p class="event-desc">Comedia en vivo, karaoke y rumba. Premio al mejor cantante y barra libre para mujeres hasta las 11pm.</p>
+        <span class="event-time">Desde 7:00 PM</span>
+      </div>
+
+      <div class="event">
+        <div class="event-day">Miércoles a sábado</div>
+        <h3 class="event-name">Match Day</h3>
+        <p class="event-desc">Transmisión de los partidos en vivo en pantalla grande, todos los días. Combos especiales durante el partido.</p>
+        <span class="event-time">Según calendario</span>
+      </div>
+
+      <div class="event">
+        <div class="event-day">Viernes</div>
+        <h3 class="event-name">After Office<br>Close Office</h3>
+        <p class="event-desc">El plan perfecto para cerrar la semana. Después del trabajo, directo a Zeta a soltar la corbata.</p>
+        <span class="event-time">Desde 8:00 PM</span>
+      </div>
+
+      <div class="event">
+        <div class="event-day">Sábado</div>
+        <h3 class="event-name">Full Ritmo</h3>
+        <p class="event-desc">Hasta que duelan los pies. La rumba completa con la mejor música y ambiente para bailar toda la noche.</p>
+        <span class="event-time">Desde 8:00 PM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLYERS / PRÓXIMOS EVENTOS ============ -->
+<section id="eventos" class="flyers">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-tag">En cartelera</span>
+      <h2 class="section-title">Flyers <em>en vivo</em></h2>
+      <p class="section-sub">Los eventos reales de esta semana. Pasa el cursor sobre cada uno para verlo grande.</p>
+    </div>
+
+    <div class="flyers-grid stagger">
+      <div class="flyer">
+        <img src="assets/instagram/highlight-agenda-2.jpg" alt="Comedia + Karaoke" onerror="this.parentElement.innerHTML=fp('Comedia Miércoles')">
+        <div class="flyer-overlay">
+          <div class="flyer-title">Comedia + Karaoke</div>
+          <div class="flyer-meta">Miércoles · 7:00 PM</div>
+        </div>
+      </div>
+      <div class="flyer">
+        <img src="assets/instagram/highlight-agenda-3.jpg" alt="Torneo de Dominó en Terraza" onerror="this.parentElement.innerHTML=fp('Torneo Dominó')">
+        <div class="flyer-overlay">
+          <div class="flyer-title">Torneo de Dominó</div>
+          <div class="flyer-meta">Miércoles · Terraza</div>
+        </div>
+      </div>
+      <div class="flyer">
+        <img src="assets/instagram/highlight-agenda-4.jpg" alt="Match Day Ghana vs Panamá" onerror="this.parentElement.innerHTML=fp('Ghana vs Panamá')">
+        <div class="flyer-overlay">
+          <div class="flyer-title">Ghana vs Panamá</div>
+          <div class="flyer-meta">Mundial · Grupo L</div>
+        </div>
+      </div>
+      <div class="flyer">
+        <img src="assets/instagram/highlight-agenda-5.jpg" alt="Match Day Colombia vs Uzbekistán" onerror="this.parentElement.innerHTML=fp('Colombia vs Uzbekistán')">
+        <div class="flyer-overlay">
+          <div class="flyer-title">Colombia vs Uzbekistán</div>
+          <div class="flyer-meta">Mundial · Grupo K</div>
+        </div>
+      </div>
+      <div class="flyer">
+        <img src="assets/instagram/highlight-agenda-7.jpg" alt="Tercer Turno - After Office" onerror="this.parentElement.innerHTML=fp('After Office')">
+        <div class="flyer-overlay">
+          <div class="flyer-title">Tercer Turno</div>
+          <div class="flyer-meta">Viernes 19 · After Office</div>
+        </div>
+      </div>
+      <div class="flyer">
+        <img src="assets/instagram/highlight-agenda-9.jpg" alt="Noche Épica" onerror="this.parentElement.innerHTML=fp('Noche Épica')">
+        <div class="flyer-overlay">
+          <div class="flyer-title">Noche Épica</div>
+          <div class="flyer-meta">Sábado 20 · Full Ritmo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section id="menu" class="menu">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-tag">Promociones</span>
+      <h2 class="section-title">Precios <em>de la casa</em></h2>
+      <p class="section-sub">Promociones vigentes de barra. Pregunta por la promoción del día con tu mesonero o escríbenos por Instagram para reservar tu mesa.</p>
+    </div>
+
+    <div class="menu-grid reveal">
+      <div class="menu-col">
+        <div class="menu-col-title">Cervezas</div>
+        <div class="menu-col-sub">Frías, siempre</div>
+        <div class="menu-item">
+          <div class="menu-item-name">Tobo de cerveza<small>Para compartir</small></div>
+          <div class="menu-item-price">7<small>Ref</small></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-name">Tobo de cerveza nacional<small>Selección de la casa</small></div>
+          <div class="menu-item-price">10<small>Ref</small></div>
+        </div>
+      </div>
+
+      <div class="menu-col">
+        <div class="menu-col-title">Botellas</div>
+        <div class="menu-col-sub">Vodka · Whisky</div>
+        <div class="menu-item">
+          <div class="menu-item-name">Don Vodka<small>Servicio de mesa</small></div>
+          <div class="menu-item-price">25<small>Ref</small></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-name">Black &amp; White<small>Whisky</small></div>
+          <div class="menu-item-price">25<small>Ref</small></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-name">Whisky de la casa<small>Servicio premium</small></div>
+          <div class="menu-item-price">50<small>Ref</small></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-name">Gold Pack<small>Botella + acompañantes</small></div>
+          <div class="menu-item-price">50<small>Ref</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-note reveal" style="max-width:700px;margin-left:auto;margin-right:auto">
+      <svg class="menu-note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+        <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path d="M12 8v4M12 16h.01"/>
+      </svg>
+      <div>
+        <strong style="color:var(--white)">Aviso legal:</strong> El ingreso de menores de edad solo es permitido acompañados por su representante hasta las 11:00 pm. Promociones válidas hasta las 11:30 pm salvo indicación contraria.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METRICS ============ -->
+<section class="metrics">
+  <div class="container">
+    <div class="metrics-grid stagger">
+      <div class="metric">
+        <span class="metric-num" data-count="36600" data-suffix="" data-format="kspecial">0</span>
+        <span class="metric-label">Seguidores</span>
+      </div>
+      <div class="metric">
+        <span class="metric-num" data-count="295" data-format="raw">0</span>
+        <span class="metric-label">Publicaciones</span>
+      </div>
+      <div class="metric">
+        <span class="metric-num">4</span>
+        <span class="metric-label">Noches a la semana</span>
+      </div>
+      <div class="metric">
+        <span class="metric-num">11h</span>
+        <span class="metric-label">De rumba por noche</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section id="ubicacion" class="location">
+  <div class="container">
+    <div class="location-grid">
+      <div class="location-info reveal">
+        <span class="section-tag">Ubicación &amp; contacto</span>
+        <h2 class="section-title">Te esperamos en <em>El Viñedo</em></h2>
+        <p>Estamos frente a Noziva Disco &amp; Bar, en pleno corazón de El Viñedo, Valencia. Fácil de llegar, fácil de reconocer.</p>
+
+        <div class="location-row">
+          <div class="location-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 00-8 8c0 5.5 7 12 7.3 12.3.2.2.5.2.7 0C12.6 22 20 15.5 20 10a8 8 0 00-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>
+          </div>
+          <div>
+            <span class="location-row-label">Dirección</span>
+            <span class="location-row-value">El Viñedo, Valencia<br>Frente a Noziva Disco &amp; Bar</span>
+          </div>
+        </div>
+
+        <div class="location-row">
+          <div class="location-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <span class="location-row-label">Horario</span>
+            <span class="location-row-value">Miércoles a sábado<br>6:00 PM — 5:00 AM</span>
+          </div>
+        </div>
+
+        <div class="location-row">
+          <div class="location-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </div>
+          <div>
+            <span class="location-row-label">Reservas &amp; consultas</span>
+            <span class="location-row-value"><a href="https://ig.me/m/zetabar.ve" target="_blank" rel="noopener">DM a @zetabar.ve</a></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="location-card reveal">
+        <div style="font-family:'Audiowide',sans-serif;font-size:12px;color:var(--gold-bright);letter-spacing:.16em;margin-bottom:14px;text-transform:uppercase">Esta noche en Zeta</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--white);letter-spacing:.02em;line-height:1;margin-bottom:14px">Mira la agenda<br><span style="background:linear-gradient(135deg,var(--gold-bright),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent">y reserva tu mesa</span></h3>
+        <p style="color:var(--text);font-size:15px;line-height:1.7;margin-bottom:8px">Las mesas se reservan por Instagram. Escríbenos un DM con el nombre, el día y la cantidad de personas, y te confirmamos disponibilidad.</p>
+        <a href="https://maps.app.goo.gl/uLoDx1Pa21Gkzdw17" target="_blank" rel="noopener" class="maps-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 00-8 8c0 5.5 7 12 7.3 12.3.2.2.5.2.7 0C12.6 22 20 15.5 20 10a8 8 0 00-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>
+          Abrir en Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-brand">ZETA BAR</div>
+  <div class="footer-tag">El Viñedo · Valencia, Venezuela</div>
+  <div class="footer-socials">
+    <a href="https://www.instagram.com/zetabar.ve/" target="_blank" rel="noopener" class="footer-social" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    </a>
+    <a href="https://maps.app.goo.gl/uLoDx1Pa21Gkzdw17" target="_blank" rel="noopener" class="footer-social" aria-label="Google Maps">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 00-8 8c0 5.5 7 12 7.3 12.3.2.2.5.2.7 0C12.6 22 20 15.5 20 10a8 8 0 00-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>
+    </a>
+  </div>
+  <div class="footer-legal">
+    El consumo de alcohol está prohibido para menores de edad. Si bebes, no manejes.<br>
+    Ingreso de menores con representante únicamente hasta las 11:00 pm.
+  </div>
+  <div class="footer-copy">© <span id="year"></span> Zeta Bar · Valencia, Venezuela</div>
+</footer>
+
+<!-- IG floating -->
+<a href="https://www.instagram.com/zetabar.ve/" target="_blank" rel="noopener" class="ig-float" aria-label="Instagram">
+  <div class="ig-float-inner">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+  </div>
+</a>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+window.ph = function(){
+  return '<div class="ig-grid-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10"/><path d="M12 17v4"/><path d="M5 3h14l-2 14H7L5 3z"/><path d="M7 7h10"/></svg></div>';
+};
+window.phDark = function(label){
+  return '<div class="gallery-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10"/><path d="M12 17v4"/><path d="M5 3h14l-2 14H7L5 3z"/></svg></div><div class="gallery-overlay" style="opacity:.6"><span class="gallery-overlay-text">'+label+'</span></div>';
+};
+window.fp = function(label){
+  return '<div class="flyer-placeholder" data-label="'+label+'"></div>';
+};
+
+var nav = document.getElementById('nav');
+window.addEventListener('scroll', function(){
+  if(window.scrollY > 30) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+window.addEventListener('load', function(){
+  document.querySelectorAll('.hero-text, .ig-card-wrap').forEach(function(el){
+    requestAnimationFrame(function(){ el.classList.add('in'); });
+  });
+});
+
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(function(el){
+        if(!el.dataset.done){ el.dataset.done='1'; animateCount(el); }
+      });
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.18, rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.reveal, .stagger').forEach(function(el){ io.observe(el); });
+document.querySelectorAll('.metrics-grid').forEach(function(el){ io.observe(el); });
+
+function animateCount(el){
+  var target = parseInt(el.dataset.count, 10);
+  var suffix = el.dataset.suffix || '';
+  var format = el.dataset.format || 'auto';
+  var dur = 1800;
+  var start = performance.now();
+  function frame(t){
+    var p = Math.min(1, (t - start)/dur);
+    var eased = 1 - Math.pow(1 - p, 3);
+    var val = Math.floor(eased * target);
+    var formatted;
+    if(format === 'raw'){
+      formatted = val.toLocaleString('es-VE');
+    } else if(format === 'kspecial'){
+      formatted = (val/1000).toFixed(1).replace('.', ',') + ' mil';
+    } else if(target >= 1000) {
+      formatted = (val/1000).toFixed(1).replace(/\.0$/,'') + 'K';
+    } else {
+      formatted = val;
+    }
+    el.textContent = formatted + suffix;
+    if(p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var id = a.getAttribute('href');
+    if(id === '#') return;
+    var target = document.querySelector(id);
+    if(target){
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+});
+</script>
+
+</body>
+</html>
